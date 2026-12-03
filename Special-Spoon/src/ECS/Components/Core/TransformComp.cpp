@@ -58,4 +58,12 @@ namespace Spoon
         iPos = GetPosition();
         rect.setPosition(GetPosition());
     }
+
+    void TransformComp::SetFacing(sf::Vector2f direction)
+    {
+        // get angle from direction vector
+        const float angle = std::atan2(direction.y, direction.x) * 180.f / 3.14159265f;
+        m_Facing.m_Angle = std::fmod(angle + 360.f, 360.f);
+        m_Facing.UpdateDirection();
+    }
 }

@@ -38,7 +38,7 @@ namespace Spoon
         }
     };
 
-    struct TransformComp : public ComponentBase<TransformComp>
+    struct SPOON_API TransformComp : public ComponentBase<TransformComp>
     {
         TransformComp(sf::Vector2f pos = sf::Vector2f(0.f, 0.f), sf::Vector2f scale = sf::Vector2f(1.f, 1.f), float rotation = 0.f) : ComponentBase::ComponentBase(Name), iPos(pos), iScale(scale), iRot(rotation)
         {
@@ -78,6 +78,7 @@ namespace Spoon
         void Move(sf::Vector2f offset) { m_Transform.move(offset); }
         void ResetPos() { m_Transform.setPosition(m_CurrentPosition); }
         void SaveCurrentPos() { m_CurrentPosition = GetPosition(); }
+        void SetFacing(sf::Vector2f direction);
 
         // Editor methods
         void OnReflect() override;
